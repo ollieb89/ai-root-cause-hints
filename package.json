@@ -1,0 +1,37 @@
+{
+  "name": "ai-root-cause-hints",
+  "version": "1.0.0",
+  "description": "Explain why your AI pipeline failed — not just that it failed",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "test": "node --experimental-vm-modules node_modules/.bin/jest --coverage",
+    "lint": "tsc --noEmit"
+  },
+  "keywords": [
+    "github-actions",
+    "ai-debugging",
+    "root-cause",
+    "ai-pipeline",
+    "eval-failure",
+    "llm",
+    "ci-cd",
+    "developer-tools",
+    "observability",
+    "devops"
+  ],
+  "author": "ollieb89",
+  "license": "MIT",
+  "dependencies": {
+    "@actions/core": "^1.11.1",
+    "@actions/github": "^6.0.1"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.14",
+    "@types/node": "^20.19.37",
+    "@vercel/ncc": "^0.38.4",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.4.6",
+    "typescript": "^5.9.3"
+  }
+}

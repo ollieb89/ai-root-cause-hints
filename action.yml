@@ -1,0 +1,81 @@
+name: 'AI Root Cause Hints'
+description: 'Explain why your AI pipeline failed — not just that it failed. Correlates signals from eval, RAG, cost, PR quality, and output safety actions.'
+author: 'ollieb89'
+
+branding:
+  icon: 'alert-circle'
+  color: 'orange'
+
+inputs:
+  github-token:
+    description: 'GitHub token for posting PR comments'
+    required: false
+    default: ${{ github.token }}
+  # ai-workflow-evals outputs
+  eval-failures:
+    description: 'Number of eval failures (from ai-workflow-evals)'
+    required: false
+  eval-suite:
+    description: 'Eval suite name/path'
+    required: false
+  # rag-change-detector outputs
+  rag-deletion-pct:
+    description: 'Percentage of RAG corpus deleted/changed'
+    required: false
+  rag-path:
+    description: 'RAG corpus path'
+    required: false
+  # llm-cost-tracker outputs
+  cost-spike:
+    description: 'Cost spike multiplier (e.g. 2.5 = 2.5x normal spend)'
+    required: false
+  model:
+    description: 'LLM model name'
+    required: false
+  # ai-pr-guardian outputs
+  pr-quality-score:
+    description: 'PR quality score 0-100 (from ai-pr-guardian)'
+    required: false
+  # ai-output-redacter outputs
+  redaction-hits:
+    description: 'Number of redaction hits (from ai-output-redacter)'
+    required: false
+  redact-mode:
+    description: 'Redaction mode used'
+    required: false
+  # pr-context-enricher outputs
+  risk-level:
+    description: 'PR risk level: low | medium | high (from pr-context-enricher)'
+    required: false
+  complexity-score:
+    description: 'PR complexity score (from pr-context-enricher)'
+    required: false
+  # custom signals
+  signals-json:
+    description: 'Custom signals as JSON array [{source, type, severity, value?, metadata?}]'
+    required: false
+  pr-number:
+    description: 'PR number for comment posting'
+    required: false
+  post-comment:
+    description: 'Post findings as a PR comment'
+    required: false
+    default: 'true'
+  fail-on-findings:
+    description: 'Fail the workflow step when findings are detected'
+    required: false
+    default: 'false'
+
+outputs:
+  hints-count:
+    description: 'Number of root cause hints generated'
+  has-findings:
+    description: 'Whether any correlated failure patterns were found'
+  top-confidence:
+    description: 'Confidence level of top finding: HIGH | MEDIUM | LOW | none'
+  signal-count:
+    description: 'Total number of signals analyzed'
+
+runs:
+  using: 'node20'
+  main: 'dist/bundle/index.js'
